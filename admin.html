@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d81b72">
+<title>Administración | Las Tias Shop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Identidad visual (misma que index.html) ===== */
+:root{--r:#d81b72;--r2:#a8105a;--r3:#fde7f1;--r4:#fff6fa;--t:#2b1a23;--m:#6b5560;--b:#f1d9e4;--ok:#115c36;--err:#b00020;
+--sh:0 8px 28px rgba(216,27,114,.12);--sh2:0 16px 40px rgba(216,27,114,.22);--rad:18px;
+--fh:"Bricolage Grotesque",system-ui,sans-serif;--fb:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--fb);color:var(--t);background:var(--r4);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:var(--fh);line-height:1.15;letter-spacing:-.02em}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* Botones */
+.btn{font:700 .92rem var(--fb);border:2px solid var(--r);background:var(--r);color:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;
+display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{background:var(--r2);border-color:var(--r2);box-shadow:var(--sh2);transform:translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btn.sec{background:#fff;color:var(--r2)}.btn.sec:hover{background:var(--r3);box-shadow:none}
+.btn.peli{background:#fff;color:var(--err);border-color:var(--err)}.btn.peli:hover{background:var(--err);color:#fff;border-color:var(--err)}
+.btn.sm{padding:6px 13px;font-size:.82rem}
+.btn:disabled{background:#e5e1e3;border-color:#e5e1e3;color:#777;cursor:not-allowed;box-shadow:none;transform:none}
+
+/* Campos */
+label{font-weight:700;font-size:.85rem;display:block;margin-bottom:4px}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{font:inherit;width:100%;padding:11px 14px;border:1.5px solid var(--b);border-radius:12px;background:#fff;color:var(--t);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 4px var(--r3)}
+.fila{margin-bottom:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--err);font-size:.88rem;min-height:1.2em;margin:6px 0}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:1.1rem;padding:6px 10px}
+
+/* Interruptores */
+.sw{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer;margin:0}
+.sw input{position:absolute;opacity:0}
+.sw i{width:46px;height:26px;border-radius:13px;background:#d9ccd2;position:relative;transition:background .2s;flex:none}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked+i{background:var(--r)}.sw input:checked+i:after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:3px solid var(--r);outline-offset:2px}
+
+/* Acceso */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#fff 40%,var(--r3))}
+.lcaja{background:#fff;border-radius:24px;padding:32px;max-width:400px;width:100%;box-shadow:var(--sh2);animation:subir .4s}
+.lcaja h1{font-size:1.7rem;margin:10px 0 4px}.lcaja p{color:var(--m);margin-bottom:20px}
+.mark{width:52px;height:52px;border-radius:16px;background:var(--r3);display:grid;place-items:center;font-size:1.6rem}
+.aviso{background:#fff1d6;color:#5c3500;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
+.bar{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.logo{font:800 1.2rem var(--fh);color:var(--r);margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo span{background:var(--r3);border-radius:10px;width:34px;height:34px;display:grid;place-items:center}
+.logo small{font:500 .8rem var(--fb);color:var(--m)}
+
+/* Resumen */
+.nota{background:#fff;border:1px dashed var(--r);border-radius:14px;padding:10px 16px;margin:16px 0;font-size:.9rem;color:var(--r2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--b);border-radius:var(--rad);padding:16px}
+.st b{display:block;font:800 1.6rem var(--fh);color:var(--r2)}.st span{color:var(--m);font-size:.85rem}
+
+/* Barra de herramientas */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tools .bus{flex:1;min-width:200px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{border:1.5px solid var(--b);background:#fff;color:var(--t);border-radius:999px;padding:6px 14px;font:600 .85rem var(--fb);cursor:pointer;white-space:nowrap;transition:background .15s}
+.chip:hover{background:var(--r3)}.chip[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+
+/* Productos */
+.pr{display:grid;grid-template-columns:72px 1fr 150px auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--b);border-radius:var(--rad);padding:12px;margin-bottom:10px;transition:box-shadow .2s;animation:ent .3s}
+.pr:hover{box-shadow:var(--sh)}
+.pr.ago{background:#f3f1f2}.pr.ago .th{filter:grayscale(1)}
+.th{width:72px;height:72px;border-radius:14px;overflow:hidden;background:var(--r3)}
+.th img{width:100%;height:100%;object-fit:cover}
+.ph{width:100%;height:100%;display:grid;place-items:center;font:800 1.8rem var(--fh);color:var(--r)}
+.inf small{color:var(--m)}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tg em{font:700 .72rem var(--fb);font-style:normal;padding:3px 9px;border-radius:999px;background:var(--r3);color:var(--r2)}
+.tg .ok{background:#e3f5ea;color:var(--ok)}.tg .wn{background:#fff1d6;color:#7a4300}.tg .no{background:#e0dbdd;color:#4d4348}
+.num{font-size:.9rem;color:var(--m)}.num b{display:block;font:800 1.1rem var(--fh);color:var(--r2)}
+.ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:300px}
+.vacio{text-align:center;padding:40px 16px;background:#fff;border-radius:var(--rad);color:var(--m)}
+.sk{height:96px;border-radius:var(--rad);margin-bottom:10px;background:linear-gradient(90deg,#f6e7ee 25%,#fff4f8 50%,#f6e7ee 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* Ventanas modales */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(43,26,35,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:12px;animation:fade .2s}
+.mbox{background:#fff;border-radius:22px;width:100%;max-width:520px;max-height:94vh;overflow:auto;padding:24px;animation:subir .3s cubic-bezier(.2,.9,.3,1.2)}
+.mbox h2{font-size:1.45rem;margin-bottom:14px}
+.mbox .bt{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.prev{width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--r3);overflow:hidden;display:grid;place-items:center;color:var(--m);margin-bottom:10px;text-align:center}
+.prev img{width:100%;height:100%;object-fit:contain}
+.fbt{display:flex;gap:8px;flex-wrap:wrap}.fbt input{display:none}
+.toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px)}
+.toast{padding:12px 18px;border-radius:14px;color:#fff;background:var(--ok);box-shadow:var(--sh2);animation:subir .3s;font-weight:500}
+.toast.e{background:var(--err)}
+@keyframes fade{from{opacity:0}}
+@keyframes subir{from{opacity:0;transform:translateY(20px) scale(.97)}}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}}
+
+/* Responsive (celular) */
+@media(max-width:760px){
+ .stats{grid-template-columns:1fr 1fr}
+ .pr{grid-template-columns:64px 1fr}.th{width:64px;height:64px}
+ .num,.ac{grid-column:1/-1}.num{display:flex;gap:20px}.num b{display:inline;margin-left:4px}.ac{justify-content:flex-start;max-width:none}
+ .logo small{display:none}.tools .btn{width:100%}.dos{grid-template-columns:1fr}
+ .mbox{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== PANTALLA DE ACCESO ===== -->
+<div class="login" id="vLogin">
+ <form class="lcaja" id="fLogin" novalidate>
+  <div class="mark" aria-hidden="true">🎁</div>
+  <h1>Administración</h1>
+  <p>Las Tias Shop · Ingresa con tu usuario para gestionar la tienda.</p>
+  <div class="aviso" id="lgAviso" role="status" hidden></div>
+  <div class="fila"><label for="lgUsu">Usuario</label><input type="text" id="lgUsu" autocomplete="username" autocapitalize="none" required></div>
+  <div class="fila"><label for="lgPas">Contraseña</label>
+   <div class="pw"><input type="password" id="lgPas" autocomplete="current-password" required>
+    <button type="button" id="lgVer" aria-label="Mostrar contraseña" aria-pressed="false">👁️</button></div></div>
+  <p class="err" id="lgErr" role="alert"></p>
+  <button class="btn" id="lgBtn" style="width:100%" type="submit">Entrar</button>
+  <p style="text-align:center;margin:16px 0 0"><a href="index.html" style="color:var(--r2)">← Volver a la tienda</a></p>
+ </form>
+</div>
+
+<!-- ===== PANEL ===== -->
+<div id="vPanel" hidden>
+ <header><div class="wrap bar">
+  <div class="logo"><span aria-hidden="true">🎁</span><div>Las Tias Shop<br><small id="saludo">Administración</small></div></div>
+  <a class="btn sec sm" href="index.html">Ver tienda</a>
+  <button class="btn sm" id="btnSalir">Cerrar sesión</button>
+ </div></header>
+
+ <main class="wrap">
+  <p class="nota">ℹ️ Los cambios se ven en la tienda al recargarla.</p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <div class="tools">
+   <input type="search" class="bus" id="bus" placeholder="Buscar por nombre, ID o categoría…" aria-label="Buscar productos">
+   <button class="btn" data-acc="nuevo">＋ Agregar producto</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtros"></div>
+  <div id="lista" aria-live="polite"></div>
+ </main>
+ <p style="text-align:center;color:var(--m);font-size:.82rem;padding:24px 16px 40px">Las Tias Shop · Tegucigalpa, Honduras · lindagaleanom@gmail.com</p>
+</div>
+
+<!-- Modal único (formulario, ventas, confirmaciones) -->
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true" aria-labelledby="mTit"></div></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================
+   CONEXIÓN Y ESTADO
+   ===================================================== */
+const URL_API = "https://script.google.com/macros/s/AKfycbx7eTYWPRqc_hMhvoIsT5x5qo6n29ED6qGA1I6uCMsVFnCiOXn7sk_n7DAXy6InTH5c/exec";
+function urlImagen(fotoId){ return "https://lh3.googleusercontent.com/d/" + fotoId; }
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = t => String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+const lempira = n => "L " + (Number(n) || 0).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+let token = "", productos = [], filtro = "todos", fotoB64 = "", idEdicion = null;
+
+/* sessionStorage protegido con try/catch (se pierde al cerrar la pestaña) */
+function ssGet(k){ try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function ssSet(k, v){ try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) { /* sin almacenamiento */ } }
+
+/* Llamada al backend. Se envía como text/plain para evitar CORS con Apps Script */
+async function api(accion, datos){
+  let d;
+  try {
+    const r = await fetch(URL_API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(Object.assign({accion: accion, token: token}, datos || {}))});
+    d = await r.json();
+  } catch (e) {
+    throw new Error("No se pudo conectar con el servidor. Revisa tu internet e inténtalo de nuevo.");
+  }
+  if (!d || !d.ok){
+    const msg = (d && d.error) || "No se pudo completar la acción.";
+    if (norm(msg).includes("sesion vencida")){ cerrarLocal("Tu sesión venció. Ingresa de nuevo."); throw new Error(msg); }
+    throw new Error(msg);
+  }
+  return d;
+}
+
+/* Notificaciones tipo toast */
+function toast(msg, error){
+  const t = document.createElement("div");
+  t.className = "toast" + (error ? " e" : ""); t.textContent = msg;
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), error ? 5000 : 3000);
+}
+
+/* Imagen o marcador con inicial */
+function imgHTML(p){
+  if (!p.fotoId) return `<div class="ph" role="img" aria-label="Sin foto">${esc((String(p.nombre).trim()[0] || "?").toUpperCase())}</div>`;
+  return `<img src="${esc(urlImagen(p.fotoId))}" alt="Foto de ${esc(p.nombre)}" data-n="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer">`;
+}
+document.addEventListener("error", e => {
+  if (e.target.tagName === "IMG" && e.target.dataset.n){
+    const d = document.createElement("div"); d.className = "ph"; d.textContent = (e.target.dataset.n.trim()[0] || "?").toUpperCase(); e.target.replaceWith(d);
+  }
+}, true);
+
+/* Ejecuta una acción con el botón deshabilitado (evita envíos dobles) */
+async function ocupado(btn, texto, fn){
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = texto;
+  try { await fn(); } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+/* =====================================================
+   ACCESO
+   ===================================================== */
+function mostrarLogin(aviso){
+  $("#vPanel").hidden = true; $("#vLogin").hidden = false; cerrarModal();
+  $("#lgAviso").hidden = !aviso; $("#lgAviso").textContent = aviso || "";
+  $("#lgPas").value = ""; $("#lgErr").textContent = "";
+}
+function cerrarLocal(aviso){ token = ""; ssSet("lts_token", ""); ssSet("lts_nombre", ""); mostrarLogin(aviso); }
+
+$("#lgVer").addEventListener("click", e => {
+  const v = $("#lgPas").type === "password"; $("#lgPas").type = v ? "text" : "password";
+  e.currentTarget.setAttribute("aria-pressed", v); e.currentTarget.setAttribute("aria-label", v ? "Ocultar contraseña" : "Mostrar contraseña");
+});
+$("#fLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const usuario = $("#lgUsu").value.trim(), contrasena = $("#lgPas").value;
+  if (!usuario || !contrasena){ $("#lgErr").textContent = "Escribe tu usuario y tu contraseña."; return; }
+  $("#lgErr").textContent = "";
+  await ocupado($("#lgBtn"), "Entrando…", async () => {
+    try {
+      const d = await api("login", {usuario: usuario, contrasena: contrasena});
+      token = d.token; ssSet("lts_token", token); ssSet("lts_nombre", d.nombre || usuario);
+      entrarPanel();
+    } catch (err) { $("#lgErr").textContent = err.message; }
+  });
+});
+$("#btnSalir").addEventListener("click", async () => {
+  try { await api("logout"); } catch (e) { /* se cierra igual */ }
+  cerrarLocal("Cerraste sesión correctamente.");
+});
+
+function entrarPanel(){
+  $("#vLogin").hidden = true; $("#vPanel").hidden = false;
+  $("#saludo").textContent = "Hola, " + (ssGet("lts_nombre") || "administrador");
+  cargar();
+}
+
+/* =====================================================
+   LISTADO
+   ===================================================== */
+async function cargar(){
+  $("#lista").innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+  try { productos = (await api("listar")).productos || []; render(); }
+  catch (err) {
+    if (!token) return;
+    $("#lista").innerHTML = `<div class="vacio"><p>${esc(err.message)}</p><br><button class="btn" data-acc="recargar">Reintentar</button></div>`;
+  }
+}
+const agotado = p => !(p.existencias > 0);
+const ultimas = p => p.existencias > 0 && p.existencias <= 3;
+const FILTROS = {
+  todos: ["Todos", () => true], activos: ["Activos", p => p.activo], ocultos: ["Ocultos", p => !p.activo],
+  agotados: ["Agotados", agotado], ultimas: ["Últimas unidades", ultimas]
+};
+function render(){
+  /* Resumen */
+  const valor = productos.reduce((a, p) => a + (Number(p.precio) || 0) * (Number(p.existencias) || 0), 0);
+  $("#stats").innerHTML = [["Productos", productos.length], ["Activos", productos.filter(p => p.activo).length],
+    ["Agotados", productos.filter(agotado).length], ["Valor del inventario", lempira(valor)]]
+    .map(s => `<div class="st"><b>${esc(s[1])}</b><span>${s[0]}</span></div>`).join("");
+  /* Filtros */
+  $("#chips").innerHTML = Object.keys(FILTROS).map(k => `<button class="chip" data-acc="filtro" data-f="${k}" aria-pressed="${k === filtro}">${FILTROS[k][0]}</button>`).join("");
+  /* Lista */
+  const q = norm($("#bus").value);
+  const lista = productos.filter(FILTROS[filtro][1]).filter(p => !q || norm(p.id + " " + p.nombre + " " + p.categoria).includes(q));
+  $("#lista").innerHTML = lista.length ? lista.map(fila).join("")
+    : `<div class="vacio">${productos.length ? "No hay productos con ese filtro." : "Aún no hay productos. ¡Agrega el primero!"}</div>`;
+}
+function fila(p){
+  const tags = [p.activo ? '<em class="ok">Activo</em>' : '<em class="no">Oculto</em>'];
+  if (p.destacado) tags.push("<em>⭐ Destacado</em>");
+  if (agotado(p)) tags.push('<em class="no">Agotado</em>'); else if (ultimas(p)) tags.push('<em class="wn">Últimas unidades</em>');
+  const id = esc(p.id);
+  return `<article class="pr${agotado(p) ? " ago" : ""}">
+   <div class="th">${imgHTML(p)}</div>
+   <div class="inf"><b>${esc(p.nombre)}</b><br><small>${id} · ${esc(p.categoria || "Sin categoría")}</small><div class="tg">${tags.join("")}</div></div>
+   <div class="num"><span>Precio <b>${lempira(p.precio)}</b></span><span>Existencias <b>${Number(p.existencias) || 0}</b></span></div>
+   <div class="ac">
+    <button class="btn sm" data-acc="venta" data-id="${id}" ${agotado(p) ? "disabled" : ""}>Registrar venta</button>
+    <button class="btn sec sm" data-acc="reponer" data-id="${id}">Reponer</button>
+    <button class="btn sec sm" data-acc="editar" data-id="${id}">Editar</button>
+    <button class="btn sec sm" data-acc="visible" data-id="${id}">${p.activo ? "Ocultar" : "Mostrar"}</button>
+    <button class="btn peli sm" data-acc="eliminar" data-id="${id}">Eliminar</button>
+   </div></article>`;
+}
+$("#bus").addEventListener("input", render);
+
+/* =====================================================
+   MODAL GENERAL
+   ===================================================== */
+function abrirModal(html){
+  $("#mbox").innerHTML = html; $("#modal").hidden = false; document.body.style.overflow = "hidden";
+  const f = $("#mbox input:not([type=hidden]):not([type=file]), #mbox button"); if (f) f.focus();
+}
+function cerrarModal(){ $("#modal").hidden = true; $("#mbox").innerHTML = ""; document.body.style.overflow = ""; }
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") cerrarModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#modal").hidden) cerrarModal(); });
+
+/* =====================================================
+   FORMULARIO: AGREGAR / EDITAR
+   ===================================================== */
+function abrirFormulario(id){
+  const p = id ? productos.find(x => x.id === id) : null;
+  idEdicion = p ? p.id : null; fotoB64 = "";
+  const cats = [...new Set(productos.map(x => String(x.categoria || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  const v = p || {nombre: "", categoria: "", descripcion: "", precio: "", existencias: 0, destacado: false, activo: true};
+  abrirModal(`<form id="fProd" novalidate>
+   <h2 id="mTit">${p ? "Editar producto" : "Agregar producto"}</h2>
+   <div class="fila"><label for="pNom">Nombre *</label><input type="text" id="pNom" value="${esc(v.nombre)}" maxlength="120"></div>
+   <div class="fila"><label for="pCat">Categoría</label>
+    <select id="pCat"><option value="">Sin categoría</option>${cats.map(c => `<option${c === v.categoria ? " selected" : ""}>${esc(c)}</option>`).join("")}<option value="__nueva">＋ Escribir una nueva…</option></select>
+    <input type="text" id="pCatN" placeholder="Nombre de la nueva categoría" style="margin-top:8px" hidden></div>
+   <div class="fila"><label for="pDes">Descripción</label><textarea id="pDes" rows="3">${esc(v.descripcion)}</textarea></div>
+   <div class="dos">
+    <div class="fila"><label for="pPre">Precio (L) *</label><input type="number" id="pPre" min="0" step="0.01" inputmode="decimal" value="${esc(v.precio)}"></div>
+    <div class="fila"><label for="pExi">Existencias *</label><input type="number" id="pExi" min="0" step="1" inputmode="numeric" value="${esc(v.existencias)}"></div>
+   </div>
+   <div class="dos fila">
+    <label class="sw"><input type="checkbox" id="pDes2"${v.destacado ? " checked" : ""}><i></i>Destacado</label>
+    <label class="sw"><input type="checkbox" id="pAct"${v.activo ? " checked" : ""}><i></i>Activo (visible)</label>
+   </div>
+   <label>Foto ${p ? "(opcional: si no eliges una, se conserva la actual)" : "*"}</label>
+   <div class="prev" id="prev">${p && p.fotoId ? imgHTML(p) : "Sin foto seleccionada"}</div>
+   <div class="fbt"><button type="button" class="btn sec sm" data-acc="camara">📷 Tomar foto</button><button type="button" class="btn sec sm" data-acc="archivo">🖼️ Elegir archivo</button>
+    <input type="file" id="inCam" accept="image/*" capture="environment"><input type="file" id="inArc" accept="image/*"></div>
+   <p class="err" id="pErr" role="alert"></p>
+   <div class="bt"><button type="button" class="btn sec" data-acc="cerrar">Cancelar</button><button type="submit" class="btn" id="pGuardar">Guardar</button></div></form>`);
+  $("#pCat").addEventListener("change", e => { $("#pCatN").hidden = e.target.value !== "__nueva"; if (!$("#pCatN").hidden) $("#pCatN").focus(); });
+  ["inCam", "inArc"].forEach(i => $("#" + i).addEventListener("change", elegirFoto));
+  $("#fProd").addEventListener("submit", guardarProducto);
+}
+
+/* Reduce la foto a máx. 1200 px por lado y la convierte a JPEG calidad 0.8 */
+function reducirImagen(file){
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const k = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+      ok(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error("No se pudo leer la imagen. Prueba con otra.")); };
+    img.src = url;
+  });
+}
+async function elegirFoto(e){
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const dataUrl = await reducirImagen(f);
+    fotoB64 = dataUrl.split(",")[1]; /* base64 sin el prefijo "data:...;base64," */
+    $("#prev").innerHTML = `<img src="${dataUrl}" alt="Vista previa de la foto">`; $("#pErr").textContent = "";
+  } catch (err) { $("#pErr").textContent = err.message; }
+  e.target.value = "";
+}
+
+async function guardarProducto(e){
+  e.preventDefault();
+  const nombre = $("#pNom").value.trim(), precio = parseFloat($("#pPre").value), exi = Number($("#pExi").value);
+  let cat = $("#pCat").value; if (cat === "__nueva") cat = $("#pCatN").value.trim();
+  const falla = m => { $("#pErr").textContent = m; };
+  if (!nombre) return falla("El nombre es obligatorio.");
+  if (!(precio > 0)) return falla("El precio debe ser mayor que 0.");
+  if ($("#pExi").value === "" || !Number.isInteger(exi) || exi < 0) return falla("Las existencias deben ser un número entero mayor o igual a 0.");
+  if (!idEdicion && !fotoB64) return falla("La foto es obligatoria para un producto nuevo.");
+  $("#pErr").textContent = "";
+  const producto = {nombre: nombre, categoria: cat, descripcion: $("#pDes").value.trim(), precio: precio, existencias: exi, destacado: $("#pDes2").checked, activo: $("#pAct").checked};
+  const datos = {producto: producto};
+  if (fotoB64) datos.foto = {base64: fotoB64, mimeType: "image/jpeg", nombreArchivo: (nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "producto") + ".jpg"};
+  if (idEdicion) datos.id = idEdicion;
+  await ocupado($("#pGuardar"), "Guardando…", async () => {
+    try { await api(idEdicion ? "editar" : "crear", datos); cerrarModal(); toast(idEdicion ? "Producto actualizado." : "Producto creado."); await cargar(); }
+    catch (err) { $("#pErr").textContent = err.message; if (token) toast(err.message, true); }
+  });
+}
+
+/* =====================================================
+   VENTAS Y REPOSICIÓN
+   ===================================================== */
+function abrirAjuste(id, venta){
+  const p = productos.find(x => x.id === id); if (!p) return;
+  abrirModal(`<form id="fAj" novalidate><h2 id="mTit">${venta ? "Registrar venta" : "Reponer existencias"}</h2>
+   <p><b>${esc(p.nombre)}</b> · Existencias actuales: <b>${p.existencias}</b></p><br>
+   <div class="fila"><label for="aCan">${venta ? "Cantidad vendida" : "Unidades a sumar"}</label>
+    <input type="number" id="aCan" min="1" ${venta ? 'max="' + p.existencias + '"' : ""} step="1" value="1" inputmode="numeric"></div>
+   <p class="err" id="aErr" role="alert"></p>
+   <div class="bt"><button type="button" class="btn sec" data-acc="cerrar">Cancelar</button><button type="submit" class="btn" id="aOk">${venta ? "Descontar" : "Reponer"}</button></div></form>`);
+  $("#aCan").select();
+  $("#fAj").addEventListener("submit", async e => {
+    e.preventDefault();
+    const n = Number($("#aCan").value);
+    if (!Number.isInteger(n) || n < 1) return $("#aErr").textContent = "Escribe una cantidad entera de 1 o más.";
+    if (venta && n > p.existencias) return $("#aErr").textContent = "No puedes vender más de lo que hay (" + p.existencias + ").";
+    await ocupado($("#aOk"), "Guardando…", async () => {
+      try {
+        const d = await api("ajustarExistencias", {id: id, cantidad: venta ? -n : n});
+        cerrarModal(); toast((venta ? "Venta registrada." : "Existencias repuestas.") + " Ahora hay " + d.existencias + (d.existencias === 0 ? " (Agotado)." : "."));
+        await cargar();
+      } catch (err) { $("#aErr").textContent = err.message; }
+    });
+  });
+}
+
+/* =====================================================
+   OCULTAR / MOSTRAR Y ELIMINAR
+   ===================================================== */
+function cuerpoProducto(p, activo){
+  return {nombre: p.nombre, categoria: p.categoria, descripcion: p.descripcion, precio: p.precio, existencias: p.existencias, destacado: p.destacado, activo: activo};
+}
+async function alternarVisible(id, btn){
+  const p = productos.find(x => x.id === id); if (!p) return;
+  await ocupado(btn, "…", async () => {
+    try { await api("editar", {id: id, producto: cuerpoProducto(p, !p.activo)}); toast(p.activo ? "Producto oculto de la tienda." : "Producto visible en la tienda."); await cargar(); }
+    catch (err) { toast(err.message, true); }
+  });
+}
+function abrirEliminar(id){
+  const p = productos.find(x => x.id === id); if (!p) return;
+  abrirModal(`<h2 id="mTit">¿Eliminar este producto?</h2>
+   <p>Vas a eliminar <b>${esc(p.nombre)}</b> (${esc(p.id)}) junto con su foto. <b>Esta acción no se puede deshacer.</b></p><br>
+   <p style="color:var(--m)">Si solo quieres que deje de aparecer en la tienda, mejor ocúltalo: podrás mostrarlo cuando quieras.</p>
+   <div class="bt"><button class="btn sec" data-acc="cerrar">Cancelar</button>
+    ${p.activo ? `<button class="btn sec" id="eOcu">Ocultar en su lugar</button>` : ""}
+    <button class="btn peli" id="eDel">Sí, eliminar</button></div>`);
+  if (p.activo) $("#eOcu").addEventListener("click", async () => { cerrarModal(); await alternarVisible(id, document.createElement("button")); });
+  $("#eDel").addEventListener("click", () => ocupado($("#eDel"), "Eliminando…", async () => {
+    try { await api("eliminar", {id: id}); cerrarModal(); toast("Producto eliminado."); await cargar(); }
+    catch (err) { cerrarModal(); toast(err.message, true); }
+  }));
+}
+
+/* =====================================================
+   EVENTOS GENERALES
+   ===================================================== */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-acc]"); if (!b) return;
+  const id = b.dataset.id;
+  switch (b.dataset.acc){
+    case "nuevo": abrirFormulario(null); break;
+    case "editar": abrirFormulario(id); break;
+    case "venta": abrirAjuste(id, true); break;
+    case "reponer": abrirAjuste(id, false); break;
+    case "visible": alternarVisible(id, b); break;
+    case "eliminar": abrirEliminar(id); break;
+    case "filtro": filtro = b.dataset.f; render(); break;
+    case "camara": $("#inCam").click(); break;
+    case "archivo": $("#inArc").click(); break;
+    case "recargar": cargar(); break;
+    case "cerrar": cerrarModal(); break;
+  }
+});
+
+/* Inicio: si hay una sesión abierta en esta pestaña, entra directo */
+token = ssGet("lts_token");
+if (token) entrarPanel();
+</script>
+</body>
+</html>

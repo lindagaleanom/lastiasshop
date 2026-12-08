@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las Tias Shop | Todo a un click de ti</title>
+<meta name="description" content="Las Tias Shop: múltiples artefactos y regalos especiales en Tegucigalpa, Honduras. Todo a un click de ti.">
+<meta name="theme-color" content="#d81b72">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Variables de marca (blanco y rosado) ===== */
+:root{--r:#d81b72;--r2:#a8105a;--r3:#fde7f1;--r4:#fff6fa;--t:#2b1a23;--m:#6b5560;--b:#f1d9e4;
+--sh:0 8px 28px rgba(216,27,114,.12);--sh2:0 16px 40px rgba(216,27,114,.22);--rad:18px;
+--fh:"Bricolage Grotesque",system-ui,sans-serif;--fb:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--t);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fh);line-height:1.15;letter-spacing:-.02em}
+img{max-width:100%;display:block}
+a{color:var(--r2)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;left:-9999px}
+.skip:focus{left:10px;top:10px;z-index:99;background:#fff;padding:8px 14px;border-radius:8px}
+
+/* ===== Botones ===== */
+.btn{font:700 .95rem var(--fb);border:2px solid var(--r);background:var(--r);color:#fff;padding:11px 22px;border-radius:999px;cursor:pointer;
+text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{background:var(--r2);border-color:var(--r2);box-shadow:var(--sh2);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn.sec{background:#fff;color:var(--r2)}
+.btn.sec:hover{background:var(--r3);box-shadow:none}
+.btn.wa{background:#157347;border-color:#157347}
+.btn.wa:hover{background:#0f5a37;border-color:#0f5a37}
+.btn:disabled{background:#e5e1e3;border-color:#e5e1e3;color:#777;cursor:not-allowed;box-shadow:none;transform:none}
+.btn.sm{padding:8px 16px;font-size:.88rem}
+
+/* ===== Cabecera ===== */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
+.bar{display:flex;align-items:center;gap:14px;height:68px}
+.logo{font:800 1.35rem var(--fh);color:var(--r);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--r3)}
+nav ul{list-style:none;display:flex;gap:4px;padding:0}
+nav a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--t);font-weight:500;transition:background .2s,color .2s}
+nav a:hover{background:var(--r3)}
+nav a[aria-current=page]{background:var(--r);color:#fff}
+.ico{position:relative;border:0;background:var(--r3);width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:transform .15s}
+.ico:hover{transform:scale(1.08)}
+.ico b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--r);color:#fff;font-size:.72rem;display:grid;place-items:center;padding:0 5px}
+.ico b.pop{animation:pop .4s}
+#burger{display:none}
+@keyframes pop{50%{transform:scale(1.5)}}
+
+/* ===== Vistas ===== */
+.vista{animation:ent .35s ease-out}
+@keyframes ent{from{opacity:0;transform:translateY(8px)}}
+section.blk{padding:60px 0}
+.tit{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:8px}
+.sub{color:var(--m);max-width:62ch;margin-bottom:28px}
+
+/* ===== Portada ===== */
+.hero{position:relative;overflow:hidden;background:var(--r4);padding:72px 0 84px}
+.hero:before,.hero:after{content:"";position:absolute;background:var(--r3);transform:rotate(-35deg);border-radius:30px}
+.hero:before{width:150px;height:900px;right:12%;top:-300px}
+.hero:after{width:150px;height:900px;right:-2%;top:-250px;background:var(--r);opacity:.9}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:12ch;font-weight:800}
+.hero p{max-width:46ch;margin:18px 0 28px;font-size:1.12rem;color:var(--m)}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap}
+.hero .tag{display:inline-block;background:#fff;border:1px solid var(--b);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--r2);margin-bottom:18px;font-size:.9rem}
+.ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ben div,.caja{background:#fff;border:1px solid var(--b);border-radius:var(--rad);padding:22px;transition:transform .2s,box-shadow .2s}
+.ben div:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.ben i{font-style:normal;font-size:1.8rem;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--r3);margin-bottom:12px}
+.ben h3{font-size:1.1rem;margin-bottom:4px}
+.ben p{color:var(--m);font-size:.93rem}
+
+/* ===== Tarjetas de producto ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--b);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.foto{position:relative;aspect-ratio:1;background:var(--r3);border:0;padding:0;cursor:pointer;overflow:hidden;width:100%;display:block}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .foto img{transform:scale(1.07)}
+.ph{width:100%;height:100%;display:grid;place-items:center;font:800 4rem var(--fh);color:var(--r);background:linear-gradient(135deg,var(--r3),#fff)}
+.bdg{position:absolute;top:12px;left:12px;font:700 .75rem var(--fb);padding:4px 11px;border-radius:999px}
+.dis{background:#e3f5ea;color:#115c36}.ult{background:#fff1d6;color:#7a4300}.ago{background:#e8e4e6;color:#4d4348}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:.82rem;color:var(--r2);font-weight:700}
+.cb h3{font-size:1.08rem}
+.cb h3 button{all:unset;cursor:pointer}
+.cb h3 button:hover{color:var(--r)}
+.desc{color:var(--m);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pie{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+.precio{font:800 1.2rem var(--fh);color:var(--r2)}
+.card.off{filter:grayscale(1);opacity:.7}
+.card.off:hover{transform:none;box-shadow:none}
+.card.off .btn{filter:none}
+
+/* Esqueleto de carga */
+.sk .foto,.sk i{background:linear-gradient(90deg,#f6e7ee 25%,#fff4f8 50%,#f6e7ee 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+.sk i{display:block;height:14px;border-radius:8px;margin:6px 0}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* ===== Catálogo: filtros ===== */
+.filtros{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1.2fr;gap:10px;margin-bottom:14px}
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;border:1.5px solid var(--b);border-radius:12px;background:#fff;color:var(--t);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 4px var(--r3)}
+label{font-weight:700;font-size:.85rem;display:block;margin-bottom:4px}
+.info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;color:var(--m)}
+.vacio{text-align:center;padding:50px 20px;background:var(--r4);border-radius:var(--rad);grid-column:1/-1}
+.vacio h3{margin-bottom:8px}
+
+/* ===== Carrito ===== */
+.cart{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+.it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--b);border-radius:var(--rad);margin-bottom:12px;animation:ent .3s}
+.it .mini{width:84px;height:84px;border-radius:14px;overflow:hidden}
+.it h3{font-size:1rem}
+.it small{color:var(--m)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--b);border-radius:999px;overflow:hidden}
+.qty button{border:0;background:var(--r3);width:34px;height:34px;font-size:1.1rem;cursor:pointer;color:var(--r2);transition:background .15s}
+.qty button:hover:not(:disabled){background:var(--r);color:#fff}
+.qty button:disabled{opacity:.4;cursor:not-allowed}
+.qty output{min-width:36px;text-align:center;font-weight:700}
+.rm{border:0;background:none;color:var(--m);cursor:pointer;text-decoration:underline;font:inherit;font-size:.85rem}
+.rm:hover{color:var(--r)}
+.res{position:sticky;top:90px;background:var(--r4);border:1px solid var(--b);border-radius:var(--rad);padding:22px}
+.res .tot{display:flex;justify-content:space-between;font:800 1.4rem var(--fh);margin:12px 0 18px}
+.aviso{background:#fff1d6;color:#5c3500;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:.92rem}
+
+/* ===== Nosotros / Contacto ===== */
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.test{font-style:italic}
+.test small{display:block;font-style:normal;color:var(--m);margin-top:8px}
+.ejemplo{display:inline-block;background:var(--r3);color:var(--r2);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px;font-style:normal}
+.dato{display:flex;gap:12px;margin-bottom:14px}
+.dato i{font-style:normal;width:42px;height:42px;border-radius:12px;background:var(--r3);display:grid;place-items:center;flex:none}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(43,26,35,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fade .25s}
+.mbox{position:relative;background:#fff;border-radius:24px;max-width:860px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:subir .3s cubic-bezier(.2,.9,.3,1.2)}
+.mbox .foto{aspect-ratio:auto;min-height:320px;height:100%;cursor:zoom-out}
+.mi{padding:30px;display:flex;flex-direction:column;gap:12px}
+.mi h2{font-size:1.7rem}
+.x{position:absolute;top:12px;right:12px;z-index:2;border:0;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:1.2rem;cursor:pointer;transition:transform .2s}
+.x:hover{transform:rotate(90deg)}
+.mi .desc{display:block;-webkit-line-clamp:unset;font-size:1rem}
+@keyframes fade{from{opacity:0}}
+@keyframes subir{from{opacity:0;transform:translateY(24px) scale(.96)}}
+
+/* ===== Pie y flotantes ===== */
+footer{background:var(--t);color:#f6e9ef;padding:40px 0 90px;margin-top:40px}
+footer a{color:#ffc2dd}
+.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.adm{font-size:.82rem;opacity:.7;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.adm:hover{opacity:1}
+#chatBtn{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;border:0;background:var(--r);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:var(--sh2);transition:transform .2s}
+#chatBtn:hover{transform:scale(1.1) rotate(-6deg)}
+#chat{position:fixed;right:18px;bottom:92px;z-index:41;width:min(370px,calc(100vw - 36px));height:min(520px,calc(100vh - 120px));background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(43,26,35,.3);display:flex;flex-direction:column;overflow:hidden;animation:subir .3s}
+.ch{background:linear-gradient(135deg,var(--r),var(--r2));color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center}
+.ch .av{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.4rem}
+.ch small{opacity:.9;display:block}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--r4)}
+.mg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.93rem;animation:ent .25s}
+.mg.bot{background:#fff;border:1px solid var(--b);border-bottom-left-radius:4px}
+.mg.yo{background:var(--r);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--r);animation:bn 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bn{50%{transform:translateY(-6px);opacity:.4}}
+.qk{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--b)}
+.qk button{border:1px solid var(--b);background:#fff;color:var(--r2);border-radius:999px;padding:5px 12px;font:600 .8rem var(--fb);cursor:pointer;transition:background .15s}
+.qk button:hover{background:var(--r3)}
+.cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--b)}
+.cf input{padding:9px 14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--t);color:#fff;padding:12px 22px;border-radius:999px;z-index:80;animation:subir .3s;max-width:90vw;text-align:center}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+ .filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}
+ .cart{grid-template-columns:1fr}.res{position:static}
+ #burger{display:grid}
+ nav{position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--b);display:none;padding:10px 20px}
+ nav.open{display:block}nav ul{flex-direction:column}
+}
+@media(max-width:640px){
+ .mbox{grid-template-columns:1fr}.mbox .foto{min-height:240px;height:240px}
+ .it{grid-template-columns:64px 1fr}.it .mini{width:64px;height:64px}.it .sub2{grid-column:1/-1}
+ .hero{padding:48px 0 60px}.hero:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#principal">Saltar al contenido</a>
+
+<!-- ===== CABECERA Y MENÚ ===== -->
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#inicio" aria-label="Las Tias Shop, ir al inicio"><span aria-hidden="true">🎁</span>Las Tias Shop</a>
+  <nav id="menu" aria-label="Menú principal">
+   <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Quiénes Somos</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#carrito">Carrito</a></li>
+    <li><a href="#contacto">Contáctanos</a></li>
+   </ul>
+  </nav>
+  <a class="ico" href="#carrito" aria-label="Ver carrito" style="text-decoration:none;display:grid;place-items:center">🛒<b id="cnt">0</b></a>
+  <button class="ico" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+ </div>
+</header>
+
+<main id="principal">
+
+<!-- ===== 1. INICIO ===== -->
+<div class="vista" id="inicio">
+ <section class="hero">
+  <div class="wrap">
+   <span class="tag">Tegucigalpa, Honduras</span>
+   <h1>Todo a un click de ti</h1>
+   <p>Múltiples artefactos y regalos especiales para cada persona que quieres. Elige, agrega y pide por WhatsApp.</p>
+   <div class="acc">
+    <a class="btn" href="#catalogo">Ver catálogo</a>
+    <a class="btn sec" href="#nosotros">Conócenos</a>
+   </div>
+  </div>
+ </section>
+ <section class="blk">
+  <div class="wrap">
+   <h2 class="tit">Por qué comprar con nosotros</h2>
+   <p class="sub">Somos un negocio familiar: te atendemos con calidez y cumplimos lo que prometemos.</p>
+   <div class="ben">
+    <div><i aria-hidden="true">🎀</i><h3>Regalos especiales</h3><p>Opciones para toda ocasión y para todos los gustos.</p></div>
+    <div><i aria-hidden="true">🛵</i><h3>Entrega a domicilio</h3><p>Llevamos tu pedido en Tegucigalpa o lo retiras en el local.</p></div>
+    <div><i aria-hidden="true">💬</i><h3>Pedido por WhatsApp</h3><p>Confirmas con una persona real, sin pasos complicados.</p></div>
+    <div><i aria-hidden="true">🤝</i><h3>Trato familiar</h3><p>Te asesoramos para que encuentres el detalle perfecto.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="blk" style="background:var(--r4)" id="blkDest">
+  <div class="wrap">
+   <h2 class="tit">Productos destacados</h2>
+   <p class="sub">Nuestros favoritos del momento.</p>
+   <div class="grid" id="gridDest" aria-live="polite"></div>
+  </div>
+ </section>
+</div>
+
+<!-- ===== 2. QUIÉNES SOMOS ===== -->
+<div class="vista" id="nosotros" hidden>
+ <section class="blk"><div class="wrap">
+  <h1 class="tit">Quiénes Somos</h1>
+  <p class="sub">Las Tias Shop es un negocio familiar de Tegucigalpa. Nacimos para ofrecer regalos especiales para todos, con atención cercana y precios claros.</p>
+  <div class="dos">
+   <div class="caja"><h3>Cómo trabajamos</h3><p>Eliges tus productos en la tienda, armas tu carrito y nos envías el pedido por WhatsApp. Te confirmamos disponibilidad y coordinamos todo contigo.</p></div>
+   <div class="caja"><h3>Entregas</h3><p>Entrega a domicilio en la ciudad y retiro en local. Atendemos de lunes a sábado, de 8:00 a 17:00.</p></div>
+   <div class="caja"><h3>Formas de pago</h3><p>Transferencia o efectivo contra entrega. Sin pasarelas: pagas directamente y de forma segura.</p></div>
+   <div class="caja"><h3>Confianza</h3><p>Hablas siempre con nosotras por WhatsApp o correo, y te confirmamos cada pedido antes de cobrarlo.</p></div>
+  </div>
+  <h2 class="tit" style="margin-top:44px">Lo que dicen nuestros clientes</h2>
+  <p class="sub">Los siguientes testimonios son ejemplos ilustrativos, no opiniones reales.</p>
+  <div class="dos">
+   <div class="caja test"><span class="ejemplo">Ejemplo</span><p>“Encontré el regalo ideal y me respondieron en minutos.”</p><small>Cliente de ejemplo</small></div>
+   <div class="caja test"><span class="ejemplo">Ejemplo</span><p>“Pedir por WhatsApp fue facilísimo y la entrega llegó a tiempo.”</p><small>Cliente de ejemplo</small></div>
+   <div class="caja test"><span class="ejemplo">Ejemplo</span><p>“Atención muy amable, se nota que es un negocio de familia.”</p><small>Cliente de ejemplo</small></div>
+  </div>
+ </div></section>
+</div>
+
+<!-- ===== 3. CATÁLOGO ===== -->
+<div class="vista" id="catalogo" hidden>
+ <section class="blk"><div class="wrap">
+  <h1 class="tit">Catálogo</h1>
+  <p class="sub">Busca, filtra y agrega a tu carrito. Los precios están en lempiras.</p>
+  <div class="filtros">
+   <div><label for="fBus">Buscar</label><input id="fBus" type="search" placeholder="Ej. taza, reloj, regalo…"></div>
+   <div><label for="fCat">Categoría</label><select id="fCat"><option value="">Todas</option></select></div>
+   <div><label for="fMin">Precio mín. (L)</label><input id="fMin" type="number" min="0" inputmode="decimal" placeholder="0"></div>
+   <div><label for="fMax">Precio máx. (L)</label><input id="fMax" type="number" min="0" inputmode="decimal" placeholder="Sin tope"></div>
+   <div><label for="fOrd">Ordenar</label><select id="fOrd"><option value="">Relevancia</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select></div>
+  </div>
+  <div class="info"><span id="cuenta" aria-live="polite"></span>
+   <a class="btn wa sm" id="waCat" href="#" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a></div>
+  <div class="grid" id="gridCat"></div>
+ </div></section>
+</div>
+
+<!-- ===== 4. CARRITO ===== -->
+<div class="vista" id="carrito" hidden>
+ <section class="blk"><div class="wrap">
+  <h1 class="tit">Tu carrito</h1>
+  <p class="sub">Revisa tu pedido y envíalo por WhatsApp. Te confirmaremos disponibilidad y entrega.</p>
+  <div id="avisos" aria-live="polite"></div>
+  <div id="cartBox"></div>
+ </div></section>
+</div>
+
+<!-- ===== 5. CONTÁCTANOS ===== -->
+<div class="vista" id="contacto" hidden>
+ <section class="blk"><div class="wrap">
+  <h1 class="tit">Contáctanos</h1>
+  <p class="sub">Escríbenos y te respondemos lo antes posible.</p>
+  <div class="dos">
+   <div class="caja">
+    <div class="dato"><i aria-hidden="true">📍</i><div><b>Ubicación</b><br>Tegucigalpa, Honduras</div></div>
+    <div class="dato"><i aria-hidden="true">🕗</i><div><b>Horario</b><br>Lunes a sábado, 8:00 a 17:00</div></div>
+    <div class="dato"><i aria-hidden="true">✉️</i><div><b>Correo</b><br><a href="mailto:lindagaleanom@gmail.com">lindagaleanom@gmail.com</a></div></div>
+    <div class="dato"><i aria-hidden="true">🛵</i><div><b>Entrega y pago</b><br>Domicilio en la ciudad o retiro en local. Transferencia o efectivo contra entrega.</div></div>
+    <a class="btn wa" id="waCon" href="#" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+   </div>
+   <form class="caja" id="formCon" novalidate>
+    <h3 style="margin-bottom:14px">Envíanos un mensaje</h3>
+    <label for="cNom">Tu nombre</label><input id="cNom" required autocomplete="name"><br><br>
+    <label for="cMsg">Mensaje</label><textarea id="cMsg" rows="5" required></textarea>
+    <p id="cErr" style="color:#b00020;font-size:.88rem;margin:8px 0" role="alert"></p>
+    <button class="btn" type="submit">Enviar por WhatsApp</button>
+   </form>
+  </div>
+ </div></section>
+</div>
+</main>
+
+<!-- ===== PIE ===== -->
+<footer>
+ <div class="wrap fl">
+  <div><b style="font-family:var(--fh);font-size:1.2rem">Las Tias Shop</b><br>Todo a un click de ti · Tegucigalpa, Honduras</div>
+  <div>Lunes a sábado, 8:00 a 17:00<br><a href="mailto:lindagaleanom@gmail.com">lindagaleanom@gmail.com</a></div>
+  <div style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem">
+   <span>© <span id="anio"></span> Las Tias Shop. Todos los derechos reservados.</span>
+   <a class="adm" href="admin.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Administración</a>
+  </div>
+ </div>
+</footer>
+
+<!-- ===== MODAL DE PRODUCTO ===== -->
+<div class="modal" id="modal" hidden>
+ <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTit" id="mbox"></div>
+</div>
+
+<!-- ===== CHATBOT ===== -->
+<button id="chatBtn" aria-label="Abrir asistente virtual" aria-expanded="false" aria-controls="chat">💬</button>
+<section id="chat" hidden aria-label="Asistente virtual de Las Tias Shop">
+ <div class="ch"><div class="av" aria-hidden="true">🎀</div><div><b>Tía Asistente</b><small>Respuestas rápidas</small></div></div>
+ <div id="msgs" aria-live="polite"></div>
+ <div class="qk" id="qk"></div>
+ <form class="cf" id="cForm"><input id="cIn" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta" autocomplete="off"><button class="btn sm" type="submit">Enviar</button></form>
+</section>
+
+<script>
+/* =====================================================
+   CONFIGURACIÓN
+   ===================================================== */
+const URL_API = "https://script.google.com/macros/s/AKfycbx7eTYWPRqc_hMhvoIsT5x5qo6n29ED6qGA1I6uCMsVFnCiOXn7sk_n7DAXy6InTH5c/exec";
+const TIENDA = { nombre: "Las Tias Shop", wa: "50487329087", correo: "lindagaleanom@gmail.com" };
+const CLAVE_CARRITO = "lts_carrito_v1";
+
+/* Todas las imágenes se arman aquí */
+function urlImagen(fotoId){ return "https://lh3.googleusercontent.com/d/" + fotoId; }
+
+/* =====================================================
+   UTILIDADES
+   ===================================================== */
+const $ = s => document.querySelector(s);
+const norm = t => String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nd = v => (v == null || String(v).trim() === "") ? "N/D" : String(v);
+const lempira = n => (typeof n === "number" && isFinite(n)) ? "L " + n.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : "N/D";
+const waLink = txt => "https://wa.me/" + TIENDA.wa + (txt ? "?text=" + encodeURIComponent(txt) : "");
+
+function aviso(msg){
+  const t = document.createElement("div");
+  t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+}
+
+/* Estado de existencias → insignia */
+function stock(p){
+  if (!(p.existencias > 0)) return {c: "ago", t: "Agotado"};
+  if (p.existencias <= 3) return {c: "ult", t: "Últimas unidades"};
+  return {c: "dis", t: "Disponible"};
+}
+
+/* Imagen del producto o marcador con la inicial */
+function marcador(nombre){
+  const d = document.createElement("div");
+  d.className = "ph"; d.setAttribute("role", "img");
+  d.setAttribute("aria-label", "Sin foto de " + nombre);
+  d.textContent = (String(nombre).trim()[0] || "?").toUpperCase();
+  return d;
+}
+function imgHTML(p){
+  if (!p.fotoId) return `<div class="ph" role="img" aria-label="Sin foto de ${esc(p.nombre)}">${esc((String(p.nombre).trim()[0] || "?").toUpperCase())}</div>`;
+  return `<img src="${esc(urlImagen(p.fotoId))}" alt="${esc(p.nombre)}" data-n="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer">`;
+}
+/* Si una imagen falla, se cambia por el marcador (el evento "error" no burbujea: se captura) */
+document.addEventListener("error", e => {
+  if (e.target.tagName === "IMG" && e.target.dataset.n) e.target.replaceWith(marcador(e.target.dataset.n));
+}, true);
+
+/* =====================================================
+   ESTADO
+   ===================================================== */
+let productos = [];      // catálogo recibido
+let carrito = {};        // { id: cantidad }
+let avisosCarrito = [];  // mensajes de ajustes al abrir
+
+const prod = id => productos.find(p => p.id === id);
+
+/* localStorage protegido con try/catch */
+function leerCarrito(){
+  try { const r = JSON.parse(localStorage.getItem(CLAVE_CARRITO) || "{}"); return (r && typeof r === "object") ? r : {}; }
+  catch (e) { return {}; }
+}
+function guardarCarrito(){
+  try { localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito)); } catch (e) { /* sin almacenamiento */ }
+  const n = Object.values(carrito).reduce((a, b) => a + b, 0), c = $("#cnt");
+  c.textContent = n; c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");
+}
+
+/* Compara el carrito guardado con el catálogo nuevo y ajusta lo necesario */
+function conciliarCarrito(){
+  avisosCarrito = [];
+  Object.keys(carrito).forEach(id => {
+    const p = prod(id), cant = Math.floor(Number(carrito[id]));
+    if (!p) { delete carrito[id]; avisosCarrito.push("Un producto de tu carrito (" + id + ") ya no está en el catálogo y fue retirado."); }
+    else if (!(p.existencias > 0)) { delete carrito[id]; avisosCarrito.push(p.nombre + " está agotado y se quitó de tu carrito."); }
+    else if (!(cant > 0)) { delete carrito[id]; }
+    else if (cant > p.existencias) { carrito[id] = p.existencias; avisosCarrito.push("Ajustamos " + p.nombre + " a " + p.existencias + " unidad(es), que es lo disponible."); }
+  });
+  guardarCarrito();
+  if (avisosCarrito.length) aviso("Actualizamos tu carrito según la disponibilidad.");
+}
+
+function agregar(id, n){
+  const p = prod(id); if (!p) return;
+  if (!(p.existencias > 0)) return aviso("Este producto está agotado.");
+  const nuevo = (carrito[id] || 0) + (n || 1);
+  if (nuevo > p.existencias){ carrito[id] = p.existencias; aviso("Solo hay " + p.existencias + " disponible(s) de " + p.nombre + "."); }
+  else { carrito[id] = nuevo; aviso("Agregado: " + p.nombre); }
+  guardarCarrito(); renderCarrito();
+}
+function cambiar(id, delta){
+  const p = prod(id); if (!p) return;
+  const n = (carrito[id] || 0) + delta;
+  if (n <= 0) delete carrito[id]; else if (n <= p.existencias) carrito[id] = n;
+  guardarCarrito(); renderCarrito();
+}
+
+/* =====================================================
+   CARGA DEL CATÁLOGO
+   ===================================================== */
+function esqueletos(n){
+  return Array.from({length: n}, () => `<div class="card sk" aria-hidden="true"><div class="foto"></div><div class="cb"><i style="width:40%"></i><i></i><i style="width:70%"></i></div></div>`).join("");
+}
+async function cargarCatalogo(){
+  $("#gridCat").innerHTML = esqueletos(8);
+  $("#gridDest").innerHTML = esqueletos(4);
+  $("#cuenta").textContent = "Cargando productos…";
+  try {
+    const r = await fetch(URL_API + "?accion=catalogo");
+    const d = await r.json();
+    if (!d || !d.ok || !Array.isArray(d.productos)) throw new Error(d && d.error ? d.error : "Respuesta no válida");
+    productos = d.productos;
+    carrito = leerCarrito();
+    conciliarCarrito();
+    llenarCategorias(); render(); renderCarrito();
+  } catch (err) {
+    const msg = `<div class="vacio" role="alert"><h3>No pudimos cargar el catálogo</h3><p>Revisa tu conexión e inténtalo de nuevo.</p><br><button class="btn" data-acc="retry">Reintentar</button></div>`;
+    $("#gridCat").innerHTML = msg; $("#gridDest").innerHTML = msg; $("#cuenta").textContent = "";
+    $("#blkDest").hidden = false;
+  }
+}
+
+/* =====================================================
+   CATÁLOGO: tarjetas, filtros y orden
+   ===================================================== */
+function tarjeta(p){
+  const s = stock(p), off = s.c === "ago";
+  return `<article class="card${off ? " off" : ""}">
+   <button class="foto" data-acc="ver" data-id="${esc(p.id)}" aria-label="Ver detalle de ${esc(p.nombre)}">${imgHTML(p)}<span class="bdg ${s.c}">${s.t}</span></button>
+   <div class="cb"><span class="cat">${esc(nd(p.categoria))}</span>
+    <h3><button data-acc="ver" data-id="${esc(p.id)}">${esc(nd(p.nombre))}</button></h3>
+    <p class="desc">${esc(nd(p.descripcion))}</p>
+    <div class="pie"><span class="precio">${lempira(p.precio)}</span>
+     <button class="btn sm" data-acc="add" data-id="${esc(p.id)}" ${off ? "disabled" : ""}>${off ? "Agotado" : "Agregar"}</button></div>
+   </div></article>`;
+}
+function llenarCategorias(){
+  const cats = [...new Set(productos.map(p => String(p.categoria || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  $("#fCat").innerHTML = '<option value="">Todas</option>' + cats.map(c => `<option>${esc(c)}</option>`).join("");
+}
+function render(){
+  /* Destacados */
+  const dest = productos.filter(p => p.destacado);
+  $("#blkDest").hidden = dest.length === 0;
+  $("#gridDest").innerHTML = dest.map(tarjeta).join("");
+
+  /* Catálogo filtrado */
+  const q = norm($("#fBus").value), cat = $("#fCat").value, ord = $("#fOrd").value;
+  const min = parseFloat($("#fMin").value), max = parseFloat($("#fMax").value);
+  let lista = productos.filter(p =>
+    (!q || norm(p.nombre + " " + p.categoria + " " + p.descripcion).includes(q)) &&
+    (!cat || p.categoria === cat) &&
+    (isNaN(min) || p.precio >= min) && (isNaN(max) || p.precio <= max));
+  if (ord) lista.sort((a, b) => ord === "asc" ? a.precio - b.precio : b.precio - a.precio);
+  $("#cuenta").textContent = "Mostrando " + lista.length + " de " + productos.length + " productos";
+  $("#gridCat").innerHTML = lista.length ? lista.map(tarjeta).join("")
+    : `<div class="vacio"><h3>Sin resultados</h3><p>Prueba con otra búsqueda o limpia los filtros.</p></div>`;
+}
+["fBus", "fCat", "fMin", "fMax", "fOrd"].forEach(id => $("#" + id).addEventListener("input", render));
+
+/* =====================================================
+   CARRITO
+   ===================================================== */
+function renderCarrito(){
+  $("#avisos").innerHTML = avisosCarrito.map(a => `<div class="aviso">⚠️ ${esc(a)}</div>`).join("");
+  const ids = Object.keys(carrito), box = $("#cartBox");
+  if (!ids.length){
+    box.innerHTML = `<div class="vacio"><h3>Tu carrito está vacío</h3><p>Agrega productos del catálogo para armar tu pedido.</p><br><a class="btn" href="#catalogo">Ver catálogo</a></div>`; return;
+  }
+  if (!productos.length){ box.innerHTML = `<div class="vacio"><p>Cargando tu carrito…</p></div>`; return; }
+  let total = 0;
+  const filas = ids.map(id => {
+    const p = prod(id), c = carrito[id], sub = p.precio * c; total += sub;
+    return `<div class="it"><div class="mini">${imgHTML(p)}</div>
+     <div><h3>${esc(p.nombre)}</h3><small>${lempira(p.precio)} c/u · ID ${esc(p.id)}</small><br><button class="rm" data-acc="quitar" data-id="${esc(id)}">Quitar</button></div>
+     <div class="sub2" style="text-align:right"><div class="qty" role="group" aria-label="Cantidad de ${esc(p.nombre)}">
+       <button data-acc="menos" data-id="${esc(id)}" aria-label="Disminuir">−</button><output>${c}</output>
+       <button data-acc="mas" data-id="${esc(id)}" aria-label="Aumentar" ${c >= p.existencias ? "disabled" : ""}>+</button></div>
+       <div class="precio" style="margin-top:6px">${lempira(sub)}</div></div></div>`;
+  }).join("");
+  box.innerHTML = `<div class="cart"><div>${filas}</div>
+   <aside class="res"><h3>Resumen</h3><div class="tot"><span>Total</span><span>${lempira(total)}</span></div>
+    <button class="btn wa" style="width:100%" data-acc="pedido">💬 Finalizar pedido</button><br>
+    <button class="rm" data-acc="vaciar" style="margin-top:12px">Vaciar carrito</button>
+    <p style="font-size:.85rem;color:var(--m);margin-top:10px">Pago por transferencia o efectivo contra entrega. Lo coordinamos por WhatsApp.</p></aside></div>`;
+}
+
+/* Mensaje de pedido para WhatsApp */
+function finalizarPedido(){
+  const ids = Object.keys(carrito); if (!ids.length) return aviso("Tu carrito está vacío.");
+  let total = 0;
+  const lineas = ids.map((id, i) => {
+    const p = prod(id), c = carrito[id], sub = p.precio * c; total += sub;
+    return (i + 1) + ". " + p.nombre + " (ID: " + p.id + ")\n   " + c + " x " + lempira(p.precio) + " = " + lempira(sub);
+  });
+  const msg = "¡Hola, " + TIENDA.nombre + "! 👋\nMe interesa comprar los siguientes productos:\n\n" + lineas.join("\n") +
+    "\n\nTotal: " + lempira(total) + "\n\n¿Me confirmas disponibilidad y la forma de entrega? ¡Muchas gracias!";
+  window.open(waLink(msg), "_blank", "noopener");
+}
+
+/* =====================================================
+   MODAL DE PRODUCTO
+   ===================================================== */
+let ultimoFoco = null, qModal = 1, idModal = null;
+function abrirModal(id){
+  const p = prod(id); if (!p) return;
+  ultimoFoco = document.activeElement; idModal = id; qModal = 1;
+  const s = stock(p), off = s.c === "ago";
+  $("#mbox").innerHTML = `<button class="x" data-acc="cerrar" aria-label="Cerrar">✕</button>
+   <div class="foto" data-acc="cerrar" title="Cerrar">${imgHTML(p)}<span class="bdg ${s.c}">${s.t}</span></div>
+   <div class="mi"><span class="cat">${esc(nd(p.categoria))}</span><h2 id="mTit">${esc(nd(p.nombre))}</h2>
+    <span class="precio" style="font-size:1.6rem">${lempira(p.precio)}</span>
+    <p class="desc">${esc(nd(p.descripcion))}</p>
+    <p><b>Disponibilidad:</b> ${off ? "Agotado" : p.existencias + " en existencia"}</p>
+    ${off ? "" : `<div class="qty" role="group" aria-label="Cantidad"><button data-acc="mm" aria-label="Disminuir">−</button><output id="mq">1</output><button data-acc="mp" aria-label="Aumentar">+</button></div>`}
+    <button class="btn" data-acc="addm" ${off ? "disabled" : ""}>${off ? "Agotado" : "Agregar al carrito"}</button>
+    <a class="btn sec" target="_blank" rel="noopener" href="${esc(waLink("Hola, quisiera información sobre: " + p.nombre + " (ID: " + p.id + ")"))}">💬 Preguntar por WhatsApp</a></div>`;
+  $("#modal").hidden = false; document.body.style.overflow = "hidden";
+  $("#mbox .x").focus();
+}
+function cerrarModal(){
+  if ($("#modal").hidden) return;
+  $("#modal").hidden = true; document.body.style.overflow = "";
+  if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+}
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") cerrarModal(); });
+
+/* =====================================================
+   NAVEGACIÓN ENTRE SECCIONES
+   ===================================================== */
+const VISTAS = ["inicio", "nosotros", "catalogo", "carrito", "contacto"];
+function ruta(){
+  let v = location.hash.slice(1); if (!VISTAS.includes(v)) v = "inicio";
+  VISTAS.forEach(n => $("#" + n).hidden = n !== v);
+  document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $("#menu").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false");
+  window.scrollTo(0, 0);
+  if (v === "carrito") renderCarrito();
+  document.title = "Las Tias Shop | " + {inicio: "Todo a un click de ti", nosotros: "Quiénes Somos", catalogo: "Catálogo", carrito: "Carrito", contacto: "Contáctanos"}[v];
+}
+window.addEventListener("hashchange", ruta);
+$("#burger").addEventListener("click", () => {
+  const ab = $("#menu").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", ab);
+});
+
+/* =====================================================
+   ACCIONES (delegación de eventos)
+   ===================================================== */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-acc]"); if (!b) return;
+  const id = b.dataset.id;
+  switch (b.dataset.acc){
+    case "ver": abrirModal(id); break;
+    case "add": agregar(id, 1); break;
+    case "mas": cambiar(id, 1); break;
+    case "menos": cambiar(id, -1); break;
+    case "quitar": delete carrito[id]; guardarCarrito(); renderCarrito(); break;
+    case "vaciar": carrito = {}; guardarCarrito(); renderCarrito(); break;
+    case "pedido": finalizarPedido(); break;
+    case "retry": cargarCatalogo(); break;
+    case "cerrar": cerrarModal(); break;
+    case "mm": qModal = Math.max(1, qModal - 1); $("#mq").textContent = qModal; break;
+    case "mp": { const p = prod(idModal); if (qModal < p.existencias) qModal++; else aviso("Máximo disponible: " + p.existencias); $("#mq").textContent = qModal; break; }
+    case "addm": agregar(idModal, qModal); cerrarModal(); break;
+    case "preg": hacerPregunta(b.dataset.q); break;
+  }
+});
+
+/* Contacto */
+$("#waCat").href = waLink("Hola, " + TIENDA.nombre + ". Quisiera consultar por sus productos.");
+$("#waCon").href = waLink("Hola, " + TIENDA.nombre + ". Quisiera más información.");
+$("#formCon").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("#cNom").value.trim(), m = $("#cMsg").value.trim();
+  if (!n || !m){ $("#cErr").textContent = "Escribe tu nombre y tu mensaje para continuar."; return; }
+  $("#cErr").textContent = "";
+  window.open(waLink("Hola, soy " + n + ".\n" + m), "_blank", "noopener");
+});
+
+/* =====================================================
+   CHATBOT
+   ===================================================== */
+const PREGUNTAS = ["Horarios", "Entregas", "Formas de pago", "Productos", "Mi pedido", "Contacto"];
+const WA_SUGERIDO = `Mejor escríbenos por <a href="${waLink("Hola, tengo una consulta")}" target="_blank" rel="noopener">WhatsApp</a> y te ayudamos 💬`;
+
+function msgChat(html, quien){
+  const d = document.createElement("div"); d.className = "mg " + quien; d.innerHTML = html;
+  $("#msgs").appendChild(d); $("#msgs").scrollTop = $("#msgs").scrollHeight; return d;
+}
+/* Busca un producto mencionado en la pregunta */
+function buscarProducto(q){
+  let mejor = null, pts = 0;
+  productos.forEach(p => {
+    const n = norm(p.nombre); let s = q.includes(n) ? 10 : 0;
+    n.split(/\s+/).filter(w => w.length >= 4).forEach(w => { if (q.includes(w.slice(0, Math.max(4, w.length - 1)))) s += 2; });
+    if (s > pts){ pts = s; mejor = p; }
+  });
+  return pts >= 2 ? mejor : null;
+}
+function responder(texto){
+  const q = norm(texto), has = (...k) => k.some(w => q.includes(w));
+  const p = buscarProducto(q);
+  if (p){
+    const s = stock(p);
+    return `<b>${esc(p.nombre)}</b>: ${lempira(p.precio)}. ${s.t}${p.existencias > 0 ? " (" + p.existencias + " en existencia)" : ""}.<br><a href="#catalogo" data-acc="ver" data-id="${esc(p.id)}">Ver detalle</a>`;
+  }
+  if (has("hola", "buenas", "buenos")) return "¡Hola! 👋 Soy la asistente de Las Tias Shop. ¿En qué te ayudo?";
+  if (has("horario", "hora", "abren", "atienden", "abierto")) return "Atendemos de <b>lunes a sábado, de 8:00 a 17:00</b>.";
+  if (has("entrega", "envio", "domicilio", "retiro", "recoger", "local")) return "Hacemos <b>entrega a domicilio en Tegucigalpa</b> y también puedes <b>retirar en el local</b>. Lo coordinamos al confirmar tu pedido.";
+  if (has("pago", "pagar", "transferencia", "efectivo", "tarjeta")) return "Aceptamos <b>transferencia</b> y <b>efectivo contra entrega</b>.";
+  if (has("pedido", "seguimiento", "rastre", "estado", "orden")) return `Para dar seguimiento a tu pedido, escríbenos por <a href="${waLink("Hola, quisiera saber el estado de mi pedido")}" target="_blank" rel="noopener">WhatsApp</a> y te informamos enseguida.`;
+  if (has("contacto", "telefono", "whatsapp", "correo", "email", "ubicacion", "donde")) return `Estamos en Tegucigalpa, Honduras.<br>✉️ ${TIENDA.correo}<br>💬 <a href="${waLink("Hola")}" target="_blank" rel="noopener">WhatsApp</a>`;
+  if (has("disponib", "stock", "existencia", "hay ")) return productos.length ? "Cada producto muestra si está <b>Disponible</b>, en <b>Últimas unidades</b> o <b>Agotado</b>. Dime el nombre del producto y te lo confirmo." : "Aún estoy cargando el catálogo. Intenta de nuevo en un momento.";
+  if (has("producto", "catalogo", "venden", "categoria", "vende", "precio", "cuanto", "cuesta")) {
+    const cats = [...new Set(productos.map(x => x.categoria).filter(Boolean))];
+    return (cats.length ? "Tenemos: <b>" + cats.map(esc).join(", ") + "</b>.<br>" : "") + 'Mira todo en el <a href="#catalogo">catálogo</a> o dime el nombre de un producto para darte su precio.';
+  }
+  return WA_SUGERIDO;
+}
+function hacerPregunta(texto){
+  if (!texto.trim()) return;
+  msgChat(esc(texto), "yo");
+  const t = msgChat('<span class="dots" aria-label="Escribiendo"><span></span><span></span><span></span></span>', "bot");
+  setTimeout(() => { t.innerHTML = responder(texto); $("#msgs").scrollTop = $("#msgs").scrollHeight; }, 700);
+}
+function abrirChat(ab){
+  $("#chat").hidden = !ab; $("#chatBtn").setAttribute("aria-expanded", ab);
+  $("#chatBtn").textContent = ab ? "✕" : "💬";
+  if (ab){ if (!$("#msgs").children.length) msgChat("¡Hola! 🎀 Soy la asistente de Las Tias Shop. Elige una opción o escribe tu pregunta.", "bot"); $("#cIn").focus(); }
+}
+$("#qk").innerHTML = PREGUNTAS.map(q => `<button data-acc="preg" data-q="${q}">${q}</button>`).join("");
+$("#chatBtn").addEventListener("click", () => abrirChat($("#chat").hidden));
+$("#cForm").addEventListener("submit", e => { e.preventDefault(); const v = $("#cIn").value; $("#cIn").value = ""; hacerPregunta(v); });
+
+/* Tecla Esc: cierra el modal o el chat */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("#modal").hidden) cerrarModal(); else if (!$("#chat").hidden) abrirChat(false);
+});
+
+/* =====================================================
+   INICIO
+   ===================================================== */
+$("#anio").textContent = new Date().getFullYear();
+carrito = leerCarrito(); guardarCarrito();
+ruta();
+cargarCatalogo();
+</script>
+</body>
+</html>
